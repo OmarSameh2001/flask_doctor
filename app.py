@@ -1,7 +1,14 @@
 from flask import Flask
+from flask_sqlalchemy import flask_sqlalchemy
+from flask_bcrypt import Bcrypt
+
+db = SQLAlchemy()
+bcrypt = Bcrypt()
 
 def create_app():
     app = Flask(__name__)
+    bcrypt.init_app(app)
+    db.init_app(app)
 
     @app.get("/")
     def health():
