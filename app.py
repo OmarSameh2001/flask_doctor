@@ -10,6 +10,17 @@ def create_app():
     bcrypt.init_app(app)
     db.init_app(app)
 
+
+    from models.user import User
+
+    with app.app_context():
+        db.create_all()
+
+    from routes.auth import auth_bp
+
+    app.register_blueprint(auth_bp, url_prefix="/api")
+
+
     @app.get("/")
     def health():
         return {"status": "ok", "service": "Trust Systems API"}
